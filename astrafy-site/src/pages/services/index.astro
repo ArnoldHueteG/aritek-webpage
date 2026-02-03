@@ -1,0 +1,89 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import Header from '../../components/Header.astro'
+import Footer from '../../components/Footer.astro'
+import { services } from '../../data/services'
+
+const buildServices = services.filter(s => s.category === 'build')
+const scaleServices = services.filter(s => s.category === 'scale')
+const operateServices = services.filter(s => s.category === 'operate')
+
+const categories = [
+  { name: 'Build', services: buildServices, description: 'From strategy to implementation' },
+  { name: 'Scale', services: scaleServices, description: 'Grow with confidence' },
+  { name: 'Operate', services: operateServices, description: 'Maintain excellence' },
+]
+---
+
+<Layout title="Aritek - Services" description="End-to-end AI solutions across the entire lifecycle. Build, scale, and operate AI systems with confidence.">
+  <Header />
+  <main class="pt-24">
+    <section class="py-20 bg-dark">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <h1 class="text-5xl md:text-6xl font-bold text-white mb-6">
+            Our Services
+          </h1>
+          <p class="text-gray-light text-xl max-w-2xl mx-auto">
+            End-to-end AI solutions across the entire lifecycle. We help you build, scale, and operate AI systems that deliver real business value.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 bg-dark-lighter">
+      <div class="max-w-7xl mx-auto px-6">
+        {categories.map((category) => (
+          <div class="mb-20 last:mb-0">
+            <div class="flex items-baseline gap-4 mb-8">
+              <h2 class="text-3xl font-bold text-white">{category.name}</h2>
+              <span class="text-gray-light">{category.description}</span>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {category.services.map((service) => (
+                <a
+                  href={`/services/${service.slug}`}
+                  class="group p-6 bg-dark rounded-2xl border border-white/10 hover:border-primary/50 transition-all"
+                >
+                  <h3 class="text-xl font-bold text-primary mb-3 group-hover:text-primary-dark transition-colors">
+                    {service.title}
+                  </h3>
+                  <p class="text-gray-light text-sm mb-4 line-clamp-2">
+                    {service.hero.subtitle}
+                  </p>
+                  <span class="text-primary text-sm font-medium inline-flex items-center gap-1 group-hover:gap-2 transition-all">
+                    Learn more
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="py-20 bg-dark">
+      <div class="max-w-7xl mx-auto px-6 text-center">
+        <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
+          Not sure where to start?
+        </h2>
+        <p class="text-gray-light text-lg mb-8 max-w-2xl mx-auto">
+          Let's discuss your challenges and find the right solution for your business.
+        </p>
+        <a
+          href="/contact"
+          class="inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-white px-8 py-4 rounded-full text-lg font-semibold transition-colors"
+        >
+          Book a free consultation
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

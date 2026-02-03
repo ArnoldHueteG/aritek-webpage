@@ -1,0 +1,200 @@
+---
+import Layout from './Layout.astro'
+import Header from '../components/Header.astro'
+import Footer from '../components/Footer.astro'
+import type { Service } from '../data/services'
+import { getRelatedServices } from '../data/services'
+
+interface Props {
+  service: Service
+}
+
+const { service } = Astro.props
+const relatedServices = getRelatedServices(service.relatedServices)
+---
+
+<Layout title={`Aritek - ${service.title}`} description={service.valueProp.description}>
+  <Header />
+  <main class="pt-24">
+    <!-- Hero Section -->
+    <section class="py-20 bg-dark">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="max-w-3xl">
+          <span class="text-primary text-sm font-medium uppercase tracking-wider">
+            {service.category === 'build' ? 'Build' : service.category === 'scale' ? 'Scale' : 'Operate'}
+          </span>
+          <h1 class="text-5xl md:text-6xl font-bold text-white mt-4 mb-6">
+            {service.hero.title}
+          </h1>
+          <p class="text-xl md:text-2xl text-gray-light mb-8">
+            {service.hero.subtitle}
+          </p>
+          <a
+            href="/contact"
+            class="inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-white px-8 py-4 rounded-full text-lg font-semibold transition-colors"
+          >
+            Book a free call
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Value Proposition Section -->
+    <section class="py-20 bg-dark-lighter">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
+              {service.valueProp.headline}
+            </h2>
+            <p class="text-gray-light text-lg leading-relaxed">
+              {service.valueProp.description}
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-6">
+            {service.stats.map((stat) => (
+              <div class="bg-dark p-6 rounded-2xl border border-white/10">
+                <div class="text-4xl font-bold text-primary mb-2">{stat.value}</div>
+                <p class="text-gray-light text-sm">{stat.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Solutions Section -->
+    <section class="py-20 bg-dark">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Solutions</h2>
+          <p class="text-gray-light text-lg max-w-2xl mx-auto">
+            We provide tailored solutions for your business, depending on your data, goals, and specific challenges.
+          </p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-8">
+          {service.solutions.map((solution) => (
+            <div class="bg-dark-lighter p-8 rounded-2xl border border-white/10 hover:border-primary/30 transition-colors">
+              <h3 class="text-xl font-bold text-primary mb-2">{solution.title}</h3>
+              <p class="text-sm text-gray-light mb-4">Use case: {solution.useCase}</p>
+              <p class="text-gray-light">{solution.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Methodology Section -->
+    <section class="py-20 bg-dark-lighter">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Our Approach</h2>
+          <p class="text-gray-light text-lg max-w-2xl mx-auto">
+            {service.methodology.intro}
+          </p>
+        </div>
+        <div class="relative">
+          <div class="hidden lg:block absolute left-1/2 top-0 bottom-0 w-px bg-white/10"></div>
+          <div class="space-y-8">
+            {service.methodology.steps.map((step, index) => (
+              <div class={`flex items-start gap-8 ${index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'}`}>
+                <div class={`flex-1 ${index % 2 === 0 ? 'lg:text-right' : 'lg:text-left'}`}>
+                  <div class="bg-dark p-6 rounded-2xl border border-white/10 inline-block max-w-md">
+                    <div class="flex items-center gap-3 mb-3">
+                      <span class="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center text-sm font-bold">
+                        {index + 1}
+                      </span>
+                      <h3 class="text-lg font-bold text-white">{step.title}</h3>
+                    </div>
+                    <p class="text-gray-light text-sm mb-2">{step.description}</p>
+                    {step.duration && (
+                      <span class="text-primary text-xs font-medium">→ {step.duration}</span>
+                    )}
+                  </div>
+                </div>
+                <div class="hidden lg:block w-4 h-4 bg-primary rounded-full mt-6 relative z-10"></div>
+                <div class="flex-1 hidden lg:block"></div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Differentiators Section -->
+    <section class="py-20 bg-dark">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Why Work With Us</h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+          {service.differentiators.map((diff) => (
+            <div class="text-center">
+              <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-3">{diff.title}</h3>
+              <p class="text-gray-light">{diff.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-dark-lighter">
+      <div class="max-w-7xl mx-auto px-6 text-center">
+        <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
+          {service.cta.headline}
+        </h2>
+        {service.cta.description && (
+          <p class="text-gray-light text-lg mb-8 max-w-2xl mx-auto">
+            {service.cta.description}
+          </p>
+        )}
+        <a
+          href="/contact"
+          class="inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-white px-8 py-4 rounded-full text-lg font-semibold transition-colors"
+        >
+          Get Started
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- Related Services Section -->
+    {relatedServices.length > 0 && (
+      <section class="py-20 bg-dark">
+        <div class="max-w-7xl mx-auto px-6">
+          <h2 class="text-2xl font-bold text-white mb-8">Related Services</h2>
+          <div class="grid md:grid-cols-3 gap-6">
+            {relatedServices.map((related) => (
+              <a
+                href={`/services/${related.slug}`}
+                class="group p-6 bg-dark-lighter rounded-2xl border border-white/10 hover:border-primary/50 transition-all"
+              >
+                <span class="text-primary text-xs font-medium uppercase tracking-wider">
+                  {related.category}
+                </span>
+                <h3 class="text-xl font-bold text-white mt-2 mb-3 group-hover:text-primary transition-colors">
+                  {related.title}
+                </h3>
+                <p class="text-gray-light text-sm line-clamp-2">
+                  {related.valueProp.headline}
+                </p>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+  </main>
+  <Footer />
+</Layout>
