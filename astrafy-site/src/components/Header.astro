@@ -1,0 +1,43 @@
+---
+const navLinks = [
+  { label: 'Services', href: '/services' },
+  { label: 'Data Strategy', href: '/data-strategy' },
+  { label: 'Google Cloud', href: '/google-cloud' },
+  { label: 'The Hub', href: '/the-hub' },
+  { label: 'About', href: '/about' },
+]
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 bg-dark/80 backdrop-blur-md border-b border-white/10">
+  <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="/" class="flex items-center">
+      <img src="/images/logo.svg" alt="Aritek" class="h-16 w-auto" />
+    </a>
+
+    <ul class="hidden md:flex items-center gap-8">
+      {navLinks.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            class="text-off-white/80 hover:text-primary transition-colors text-sm font-medium"
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <a
+      href="/contact"
+      class="hidden md:inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-white px-5 py-2.5 rounded-full text-sm font-semibold transition-colors"
+    >
+      Contact Us
+    </a>
+
+    <button class="md:hidden text-off-white" aria-label="Toggle menu">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </nav>
+</header>
