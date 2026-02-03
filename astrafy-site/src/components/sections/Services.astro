@@ -1,63 +1,77 @@
 ---
-const dataJourney = [
+const build = [
   {
-    title: 'Data Engineering',
-    description: 'Build robust data pipelines and infrastructure to collect, process, and store your data efficiently.',
-    href: '/data-journey/data-engineering',
+    title: 'AI Agents',
+    description: 'Build intelligent agents that automate complex tasks, make decisions, and interact naturally with users.',
+    href: '/services/ai-agents',
   },
   {
-    title: 'Analytics Engineering',
-    description: 'Transform raw data into clean, reliable datasets ready for analysis and decision-making.',
-    href: '/data-journey/analytics-engineering',
+    title: 'Machine Learning',
+    description: 'Develop custom ML models for prediction, classification, and pattern recognition tailored to your data.',
+    href: '/services/machine-learning',
   },
   {
-    title: 'Business Intelligence',
-    description: 'Create insightful dashboards and reports that drive data-informed decisions.',
-    href: '/data-journey/business-intelligence',
+    title: 'Data Analytics',
+    description: 'Transform raw data into actionable insights with dashboards, reports, and advanced analytics.',
+    href: '/services/data-analytics',
   },
   {
-    title: 'Machine Learning & MLOps',
-    description: 'Implement and operationalize machine learning models at scale.',
-    href: '/data-journey/machine-learning-and-mlops',
-  },
-  {
-    title: 'Gen AI & LLMOps',
-    description: 'Leverage generative AI and large language models for your business needs.',
-    href: '/data-journey/gen-ai-and-llmops',
-  },
-  {
-    title: 'Reverse ETL & API',
-    description: 'Activate your data by syncing it back to operational tools and systems.',
-    href: '/data-journey/reverse-etl-api-data-products',
+    title: 'Internal Tools',
+    description: 'Create custom forms, search apps, and workflows to automate data entry and streamline operations.',
+    href: '/services/internal-tools',
   },
 ]
 
-const dataUndercurrents = [
+const scale = [
   {
-    title: 'Data Quality',
-    description: 'Ensure your data is accurate, complete, and trustworthy.',
-    href: '/data-undercurrents/data-quality',
+    title: 'MLOps & LLMOps',
+    description: 'Implement pipelines for training, versioning, and deploying models reliably at scale.',
+    href: '/services/mlops',
   },
   {
-    title: 'Data Architecture',
-    description: 'Design scalable and maintainable data architectures.',
-    href: '/data-undercurrents/data-architecture',
+    title: 'Data Infrastructure',
+    description: 'Build robust data pipelines and storage solutions that grow with your business.',
+    href: '/services/data-infrastructure',
   },
   {
     title: 'Platform Engineering',
-    description: 'Build and maintain robust data platforms.',
-    href: '/data-undercurrents/platform-engineering',
+    description: 'Design scalable platforms that support multiple AI and analytics workloads.',
+    href: '/services/platform-engineering',
   },
   {
-    title: 'DataOps',
-    description: 'Streamline data operations with automation and best practices.',
-    href: '/data-undercurrents/dataops',
+    title: 'Integration & APIs',
+    description: 'Connect your AI solutions with existing systems through robust integrations.',
+    href: '/services/integration',
+  },
+]
+
+const operate = [
+  {
+    title: 'Monitoring & Observability',
+    description: 'Track model performance, detect drift, and ensure reliability in production.',
+    href: '/services/monitoring',
   },
   {
-    title: 'Security',
-    description: 'Protect your data assets with enterprise-grade security.',
-    href: '/data-undercurrents/security',
+    title: 'Managed Services',
+    description: 'Let us handle the day-to-day operations of your AI and data systems.',
+    href: '/services/managed-services',
   },
+  {
+    title: 'Support & Training',
+    description: 'Empower your team with knowledge transfer, documentation, and ongoing support.',
+    href: '/services/support',
+  },
+  {
+    title: 'Continuous Improvement',
+    description: 'Iterate on solutions with new data, feedback loops, and evolving business needs.',
+    href: '/services/continuous-improvement',
+  },
+]
+
+const categories = [
+  { name: 'Build', services: build, description: 'From strategy to implementation' },
+  { name: 'Scale', services: scale, description: 'Grow with confidence' },
+  { name: 'Operate', services: operate, description: 'Maintain excellence' },
 ]
 ---
 
@@ -68,46 +82,32 @@ const dataUndercurrents = [
         Services
       </h2>
       <p class="text-gray-light text-lg max-w-2xl mx-auto">
-        Comprehensive data solutions across the entire data lifecycle
+        End-to-end AI solutions across the entire lifecycle
       </p>
     </div>
 
-    <div class="mb-16">
-      <h3 class="text-2xl font-bold text-white mb-8">Data Journey</h3>
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {dataJourney.map((service) => (
-          <a
-            href={service.href}
-            class="group p-6 bg-dark rounded-2xl border border-white/10 hover:border-primary/50 transition-all"
-          >
-            <h4 class="text-xl font-bold text-primary mb-3 group-hover:text-primary-dark transition-colors">
-              {service.title}
-            </h4>
-            <p class="text-gray-light text-sm">
-              {service.description}
-            </p>
-          </a>
-        ))}
+    {categories.map((category) => (
+      <div class="mb-16 last:mb-0">
+        <div class="flex items-baseline gap-4 mb-8">
+          <h3 class="text-2xl font-bold text-white">{category.name}</h3>
+          <span class="text-gray-light text-sm">{category.description}</span>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {category.services.map((service) => (
+            <a
+              href={service.href}
+              class="group p-6 bg-dark rounded-2xl border border-white/10 hover:border-primary/50 transition-all"
+            >
+              <h4 class="text-xl font-bold text-primary mb-3 group-hover:text-primary-dark transition-colors">
+                {service.title}
+              </h4>
+              <p class="text-gray-light text-sm">
+                {service.description}
+              </p>
+            </a>
+          ))}
+        </div>
       </div>
-    </div>
-
-    <div>
-      <h3 class="text-2xl font-bold text-white mb-8">Data Undercurrents</h3>
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {dataUndercurrents.map((service) => (
-          <a
-            href={service.href}
-            class="group p-6 bg-dark rounded-2xl border border-white/10 hover:border-primary/50 transition-all"
-          >
-            <h4 class="text-xl font-bold text-primary mb-3 group-hover:text-primary-dark transition-colors">
-              {service.title}
-            </h4>
-            <p class="text-gray-light text-sm">
-              {service.description}
-            </p>
-          </a>
-        ))}
-      </div>
-    </div>
+    ))}
   </div>
 </section>
