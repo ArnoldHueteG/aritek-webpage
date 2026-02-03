@@ -1,0 +1,53 @@
+---
+const clients = [
+  { name: 'Company 1', logo: '/images/clients/client-1.svg' },
+  { name: 'Company 2', logo: '/images/clients/client-2.svg' },
+  { name: 'Company 3', logo: '/images/clients/client-3.svg' },
+  { name: 'Company 4', logo: '/images/clients/client-4.svg' },
+  { name: 'Company 5', logo: '/images/clients/client-5.svg' },
+  { name: 'Company 6', logo: '/images/clients/client-6.svg' },
+]
+---
+
+<section class="py-16 bg-dark border-y border-white/5">
+  <div class="max-w-7xl mx-auto px-6">
+    <p class="text-center text-gray-light text-sm font-medium uppercase tracking-wider mb-10">
+      Trusted by innovative companies
+    </p>
+
+    <div class="relative overflow-hidden">
+      <div class="flex items-center justify-center gap-12 md:gap-16 flex-wrap">
+        {clients.map((client) => (
+          <div class="flex items-center justify-center h-12 w-32 opacity-50 hover:opacity-100 transition-opacity grayscale hover:grayscale-0">
+            <div class="text-gray-light font-semibold text-lg">{client.name}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-12 text-center">
+      <p class="text-gray-light text-sm">
+        From startups to enterprises, we help companies leverage AI to drive growth.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  @keyframes scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .animate-scroll {
+    animation: scroll 30s linear infinite;
+  }
+
+  .animate-scroll:hover {
+    animation-play-state: paused;
+  }
+</style>

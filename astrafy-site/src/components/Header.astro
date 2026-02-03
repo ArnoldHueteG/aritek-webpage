@@ -1,9 +1,8 @@
 ---
 const navLinks = [
   { label: 'Services', href: '/services' },
-  { label: 'Case Studies', href: '/case-studies' },
-  { label: 'Blog', href: '/blog' },
   { label: 'About', href: '/about' },
+  { label: 'Contact', href: '/contact' },
 ]
 ---
 
@@ -30,13 +29,70 @@ const navLinks = [
       href="/contact"
       class="hidden md:inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-white px-5 py-2.5 rounded-full text-sm font-semibold transition-colors"
     >
-      Contact Us
+      Get Started
     </a>
 
-    <button class="md:hidden text-off-white" aria-label="Toggle menu">
-      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <button
+      id="mobile-menu-button"
+      class="md:hidden text-off-white p-2"
+      aria-label="Toggle menu"
+      aria-expanded="false"
+    >
+      <svg class="w-6 h-6 menu-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+      <svg class="w-6 h-6 close-icon hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
       </svg>
     </button>
   </nav>
+
+  <div
+    id="mobile-menu"
+    class="md:hidden hidden bg-dark/95 backdrop-blur-md border-b border-white/10"
+  >
+    <div class="px-6 py-4 space-y-4">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class="block text-off-white/80 hover:text-primary transition-colors text-lg font-medium py-2"
+        >
+          {link.label}
+        </a>
+      ))}
+      <div class="pt-4 border-t border-white/10">
+        <a
+          href="/contact"
+          class="block w-full text-center bg-primary hover:bg-primary-dark text-white px-5 py-3 rounded-full font-semibold transition-colors"
+        >
+          Get Started
+        </a>
+      </div>
+    </div>
+  </div>
 </header>
+
+<script>
+  const menuButton = document.getElementById('mobile-menu-button')
+  const mobileMenu = document.getElementById('mobile-menu')
+  const menuIcon = menuButton?.querySelector('.menu-icon')
+  const closeIcon = menuButton?.querySelector('.close-icon')
+
+  menuButton?.addEventListener('click', () => {
+    const isExpanded = menuButton.getAttribute('aria-expanded') === 'true'
+
+    menuButton.setAttribute('aria-expanded', (!isExpanded).toString())
+    mobileMenu?.classList.toggle('hidden')
+    menuIcon?.classList.toggle('hidden')
+    closeIcon?.classList.toggle('hidden')
+  })
+
+  document.querySelectorAll('#mobile-menu a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu?.classList.add('hidden')
+      menuIcon?.classList.remove('hidden')
+      closeIcon?.classList.add('hidden')
+      menuButton?.setAttribute('aria-expanded', 'false')
+    })
+  })
+</script>

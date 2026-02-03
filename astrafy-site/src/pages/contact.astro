@@ -1,0 +1,214 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Header from '../components/Header.astro'
+import Footer from '../components/Footer.astro'
+---
+
+<Layout title="Aritek - Contact Us" description="Get in touch with our team. Let's discuss how we can help you build, scale, and operate AI solutions.">
+  <Header />
+  <main class="pt-24">
+    <section class="py-20 bg-dark">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid lg:grid-cols-2 gap-16">
+          <div>
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-6">
+              Let's Build Something Great Together
+            </h1>
+            <p class="text-gray-light text-lg mb-8">
+              Whether you're starting your AI journey or looking to scale existing solutions, we're here to help. Tell us about your project and we'll get back to you within 24 hours.
+            </p>
+
+            <div class="space-y-6">
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-white font-semibold mb-1">Email</h3>
+                  <a href="mailto:hello@aritek.dev" class="text-gray-light hover:text-primary transition-colors">
+                    hello@aritek.dev
+                  </a>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-white font-semibold mb-1">Location</h3>
+                  <p class="text-gray-light">Remote-first, worldwide</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-white font-semibold mb-1">Response Time</h3>
+                  <p class="text-gray-light">Within 24 hours</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-dark-lighter p-8 rounded-2xl border border-white/10">
+            <form id="contact-form" class="space-y-6" action="https://formspree.io/f/your-form-id" method="POST">
+              <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                  <label for="firstName" class="block text-white text-sm font-medium mb-2">First Name *</label>
+                  <input
+                    type="text"
+                    id="firstName"
+                    name="firstName"
+                    required
+                    class="w-full px-4 py-3 bg-dark border border-white/10 rounded-xl text-white placeholder-gray-light focus:border-primary focus:outline-none transition-colors"
+                    placeholder="John"
+                  />
+                </div>
+                <div>
+                  <label for="lastName" class="block text-white text-sm font-medium mb-2">Last Name *</label>
+                  <input
+                    type="text"
+                    id="lastName"
+                    name="lastName"
+                    required
+                    class="w-full px-4 py-3 bg-dark border border-white/10 rounded-xl text-white placeholder-gray-light focus:border-primary focus:outline-none transition-colors"
+                    placeholder="Doe"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="email" class="block text-white text-sm font-medium mb-2">Work Email *</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  required
+                  class="w-full px-4 py-3 bg-dark border border-white/10 rounded-xl text-white placeholder-gray-light focus:border-primary focus:outline-none transition-colors"
+                  placeholder="john@company.com"
+                />
+              </div>
+
+              <div>
+                <label for="company" class="block text-white text-sm font-medium mb-2">Company</label>
+                <input
+                  type="text"
+                  id="company"
+                  name="company"
+                  class="w-full px-4 py-3 bg-dark border border-white/10 rounded-xl text-white placeholder-gray-light focus:border-primary focus:outline-none transition-colors"
+                  placeholder="Acme Inc."
+                />
+              </div>
+
+              <div>
+                <label for="service" class="block text-white text-sm font-medium mb-2">What can we help you with?</label>
+                <select
+                  id="service"
+                  name="service"
+                  class="w-full px-4 py-3 bg-dark border border-white/10 rounded-xl text-white focus:border-primary focus:outline-none transition-colors"
+                >
+                  <option value="">Select a service</option>
+                  <optgroup label="Build">
+                    <option value="ai-agents">AI Agents</option>
+                    <option value="machine-learning">Machine Learning</option>
+                    <option value="data-analytics">Data Analytics</option>
+                    <option value="internal-tools">Internal Tools</option>
+                  </optgroup>
+                  <optgroup label="Scale">
+                    <option value="mlops">MLOps & LLMOps</option>
+                    <option value="data-infrastructure">Data Infrastructure</option>
+                    <option value="platform-engineering">Platform Engineering</option>
+                    <option value="integration">Integration & APIs</option>
+                  </optgroup>
+                  <optgroup label="Operate">
+                    <option value="monitoring">Monitoring & Observability</option>
+                    <option value="managed-services">Managed Services</option>
+                    <option value="support">Support & Training</option>
+                    <option value="continuous-improvement">Continuous Improvement</option>
+                  </optgroup>
+                  <option value="other">Other / Not sure yet</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="message" class="block text-white text-sm font-medium mb-2">Tell us about your project *</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  required
+                  rows="4"
+                  class="w-full px-4 py-3 bg-dark border border-white/10 rounded-xl text-white placeholder-gray-light focus:border-primary focus:outline-none transition-colors resize-none"
+                  placeholder="Describe your project, challenges, and goals..."
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full bg-primary hover:bg-primary-dark text-white px-8 py-4 rounded-full text-lg font-semibold transition-colors flex items-center justify-center gap-2"
+              >
+                Send Message
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </button>
+
+              <p class="text-gray-light text-xs text-center">
+                By submitting this form, you agree to our <a href="/privacy-policy" class="text-primary hover:underline">Privacy Policy</a>.
+              </p>
+            </form>
+
+            <div id="form-success" class="hidden text-center py-12">
+              <div class="w-16 h-16 bg-green-500/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg class="w-8 h-8 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <h3 class="text-2xl font-bold text-white mb-2">Message Sent!</h3>
+              <p class="text-gray-light">We'll get back to you within 24 hours.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement
+  const successMessage = document.getElementById('form-success')
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault()
+
+    const formData = new FormData(form)
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: formData,
+        headers: {
+          'Accept': 'application/json'
+        }
+      })
+
+      if (response.ok) {
+        form.classList.add('hidden')
+        successMessage?.classList.remove('hidden')
+      }
+    } catch (error) {
+      console.error('Form submission error:', error)
+    }
+  })
+</script>
