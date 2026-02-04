@@ -1,34 +1,65 @@
 ---
 const clients = [
-  { name: 'Company 1', logo: '/images/clients/client-1.svg' },
-  { name: 'Company 2', logo: '/images/clients/client-2.svg' },
-  { name: 'Company 3', logo: '/images/clients/client-3.svg' },
-  { name: 'Company 4', logo: '/images/clients/client-4.svg' },
-  { name: 'Company 5', logo: '/images/clients/client-5.svg' },
-  { name: 'Company 6', logo: '/images/clients/client-6.svg' },
+  { name: 'TechCorp', logo: '/images/clients/client-1.svg' },
+  { name: 'InnovateLab', logo: '/images/clients/client-2.svg' },
+  { name: 'DataFlow', logo: '/images/clients/client-3.svg' },
+  { name: 'CloudPeak', logo: '/images/clients/client-4.svg' },
+  { name: 'NextGen AI', logo: '/images/clients/client-5.svg' },
+  { name: 'SmartScale', logo: '/images/clients/client-6.svg' },
 ]
 ---
 
-<section class="py-16 bg-dark border-y border-white/5">
-  <div class="max-w-7xl mx-auto px-6">
-    <p class="text-center text-gray-light text-sm font-medium uppercase tracking-wider mb-10">
-      Trusted by innovative companies
-    </p>
+<section id="trusted" class="py-24 bg-dark-lighter relative overflow-hidden">
+  <div class="absolute inset-0 opacity-50">
+    <div class="absolute top-0 left-1/4 w-64 h-64 bg-emerald/5 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 right-1/4 w-64 h-64 bg-cyan/5 rounded-full blur-3xl"></div>
+  </div>
 
-    <div class="relative overflow-hidden">
-      <div class="flex items-center justify-center gap-12 md:gap-16 flex-wrap">
-        {clients.map((client) => (
-          <div class="flex items-center justify-center h-12 w-32 opacity-50 hover:opacity-100 transition-opacity grayscale hover:grayscale-0">
-            <div class="text-gray-light font-semibold text-lg">{client.name}</div>
-          </div>
-        ))}
+  <div class="max-w-7xl mx-auto px-6 relative z-10">
+    <div class="text-center mb-16">
+      <p class="inline-flex items-center gap-3 text-gray-light text-sm font-medium uppercase tracking-widest">
+        <span class="w-8 h-px bg-gradient-to-r from-transparent to-emerald"></span>
+        Trusted by innovative companies
+        <span class="w-8 h-px bg-gradient-to-l from-transparent to-cyan"></span>
+      </p>
+    </div>
+
+    <div class="relative">
+      <div class="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-dark-lighter to-transparent z-10 pointer-events-none"></div>
+      <div class="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-dark-lighter to-transparent z-10 pointer-events-none"></div>
+
+      <div class="overflow-hidden">
+        <div class="flex items-center gap-16 animate-scroll">
+          {[...clients, ...clients].map((client, index) => (
+            <div class="flex-shrink-0 group cursor-pointer">
+              <div class="flex items-center justify-center h-16 px-8 rounded-2xl border border-white/5 bg-white/[0.02] hover:border-emerald/30 hover:bg-emerald/5 transition-all duration-500">
+                <span class="text-gray-mid font-semibold text-lg whitespace-nowrap group-hover:text-off-white transition-colors duration-300 font-[family-name:var(--font-display)]">
+                  {client.name}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
 
-    <div class="mt-12 text-center">
-      <p class="text-gray-light text-sm">
-        From startups to enterprises, we help companies leverage AI to drive growth.
-      </p>
+    <div class="mt-16 text-center">
+      <div class="inline-flex items-center gap-6 glass-light px-8 py-4 rounded-2xl border border-white/10">
+        <div class="flex items-center gap-2">
+          <div class="flex -space-x-2">
+            {[1, 2, 3, 4].map((i) => (
+              <div class={`w-8 h-8 rounded-full bg-gradient-to-br ${i % 2 === 0 ? 'from-emerald to-cyan' : 'from-cyan to-emerald'} border-2 border-dark-lighter flex items-center justify-center`}>
+                <span class="text-xs font-bold text-dark">{i}</span>
+              </div>
+            ))}
+          </div>
+          <span class="text-off-white font-semibold">30+</span>
+        </div>
+        <div class="w-px h-8 bg-white/10"></div>
+        <p class="text-gray-light text-sm">
+          Companies trust us to build their AI solutions
+        </p>
+      </div>
     </div>
   </div>
 </section>
@@ -44,7 +75,7 @@ const clients = [
   }
 
   .animate-scroll {
-    animation: scroll 30s linear infinite;
+    animation: scroll 25s linear infinite;
   }
 
   .animate-scroll:hover {

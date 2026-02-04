@@ -11,30 +11,48 @@ interface Props {
 
 const { service } = Astro.props
 const relatedServices = getRelatedServices(service.relatedServices)
+
+const categoryGradient = service.category === 'build'
+  ? 'from-emerald to-emerald-light'
+  : service.category === 'scale'
+  ? 'from-cyan to-cyan-light'
+  : 'from-emerald to-cyan'
+
+const categoryLabel = service.category === 'build' ? 'Build' : service.category === 'scale' ? 'Scale' : 'Operate'
 ---
 
 <Layout title={`Aritek - ${service.title}`} description={service.valueProp.description}>
   <Header />
   <main class="pt-24">
-    <!-- Hero Section -->
-    <section class="py-20 bg-dark">
-      <div class="max-w-7xl mx-auto px-6">
+    <section class="py-24 bg-dark relative overflow-hidden mesh-gradient">
+      <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-1/4 -left-32 w-96 h-96 bg-emerald/15 rounded-full blur-3xl animate-blob"></div>
+        <div class="absolute top-1/3 -right-32 w-96 h-96 bg-cyan/15 rounded-full blur-3xl animate-blob-delayed"></div>
+        <div class="absolute top-20 right-1/4 w-2 h-2 bg-emerald rounded-full animate-pulse-glow"></div>
+        <div class="absolute bottom-40 left-1/4 w-1.5 h-1.5 bg-cyan/60 rounded-full animate-float"></div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-6 relative z-10">
         <div class="max-w-3xl">
-          <span class="text-primary text-sm font-medium uppercase tracking-wider">
-            {service.category === 'build' ? 'Build' : service.category === 'scale' ? 'Scale' : 'Operate'}
-          </span>
-          <h1 class="text-5xl md:text-6xl font-bold text-white mt-4 mb-6">
-            {service.hero.title}
+          <div class={`inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r ${categoryGradient} bg-opacity-10 border border-emerald/20 mb-8 animate-slide-up`}>
+            <span class="text-emerald text-sm font-medium">{categoryLabel}</span>
+          </div>
+
+          <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-8 animate-slide-up stagger-1 font-[family-name:var(--font-display)]" style="opacity: 0; animation-fill-mode: forwards;">
+            <span class="gradient-text">{service.hero.title}</span>
           </h1>
-          <p class="text-xl md:text-2xl text-gray-light mb-8">
+
+          <p class="text-xl md:text-2xl text-gray-light mb-10 leading-relaxed animate-slide-up stagger-2" style="opacity: 0; animation-fill-mode: forwards;">
             {service.hero.subtitle}
           </p>
+
           <a
             href="/contact"
-            class="inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-white px-8 py-4 rounded-full text-lg font-semibold transition-colors"
+            class="group inline-flex items-center gap-3 bg-gradient-to-r from-emerald to-cyan text-dark px-8 py-4 rounded-2xl text-lg font-semibold transition-all duration-300 hover:shadow-2xl hover:shadow-emerald/30 hover:scale-105 active:scale-95 animate-slide-up stagger-3"
+            style="opacity: 0; animation-fill-mode: forwards;"
           >
             Book a free call
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>
           </a>
@@ -42,22 +60,28 @@ const relatedServices = getRelatedServices(service.relatedServices)
       </div>
     </section>
 
-    <!-- Value Proposition Section -->
-    <section class="py-20 bg-dark-lighter">
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="grid lg:grid-cols-2 gap-12 items-center">
+    <section class="py-24 bg-dark-lighter relative overflow-hidden">
+      <div class="absolute top-0 left-1/4 w-64 h-64 bg-emerald/5 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-0 right-1/4 w-64 h-64 bg-cyan/5 rounded-full blur-3xl"></div>
+
+      <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
           <div>
-            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald/10 border border-emerald/20 mb-6">
+              <span class="text-emerald text-sm font-medium">Value Proposition</span>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-bold text-off-white mb-6 font-[family-name:var(--font-display)]">
               {service.valueProp.headline}
             </h2>
             <p class="text-gray-light text-lg leading-relaxed">
               {service.valueProp.description}
             </p>
           </div>
-          <div class="grid grid-cols-2 gap-6">
-            {service.stats.map((stat) => (
-              <div class="bg-dark p-6 rounded-2xl border border-white/10">
-                <div class="text-4xl font-bold text-primary mb-2">{stat.value}</div>
+
+          <div class="grid grid-cols-2 gap-4">
+            {service.stats.map((stat, index) => (
+              <div class="gradient-border card-hover p-6">
+                <div class="text-4xl font-bold gradient-text mb-2 font-[family-name:var(--font-display)]">{stat.value}</div>
                 <p class="text-gray-light text-sm">{stat.description}</p>
               </div>
             ))}
@@ -66,56 +90,86 @@ const relatedServices = getRelatedServices(service.relatedServices)
       </div>
     </section>
 
-    <!-- Solutions Section -->
-    <section class="py-20 bg-dark">
-      <div class="max-w-7xl mx-auto px-6">
+    <section class="py-24 bg-dark relative overflow-hidden">
+      <div class="absolute inset-0 mesh-gradient opacity-30"></div>
+
+      <div class="max-w-7xl mx-auto px-6 relative z-10">
         <div class="text-center mb-16">
-          <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Solutions</h2>
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan/10 border border-cyan/20 mb-6">
+            <span class="text-cyan text-sm font-medium">What We Deliver</span>
+          </div>
+          <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-off-white mb-4 font-[family-name:var(--font-display)]">
+            <span class="gradient-text">Solutions</span>
+          </h2>
           <p class="text-gray-light text-lg max-w-2xl mx-auto">
             We provide tailored solutions for your business, depending on your data, goals, and specific challenges.
           </p>
         </div>
-        <div class="grid md:grid-cols-2 gap-8">
-          {service.solutions.map((solution) => (
-            <div class="bg-dark-lighter p-8 rounded-2xl border border-white/10 hover:border-primary/30 transition-colors">
-              <h3 class="text-xl font-bold text-primary mb-2">{solution.title}</h3>
-              <p class="text-sm text-gray-light mb-4">Use case: {solution.useCase}</p>
-              <p class="text-gray-light">{solution.description}</p>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          {service.solutions.map((solution, index) => (
+            <div class={`group gradient-border card-hover p-8`}>
+              <div class={`w-12 h-12 rounded-xl bg-gradient-to-br ${index % 2 === 0 ? 'from-emerald to-emerald-light' : 'from-cyan to-cyan-light'} p-0.5 mb-6`}>
+                <div class="w-full h-full rounded-xl bg-dark-card flex items-center justify-center text-emerald group-hover:bg-transparent group-hover:text-dark transition-all duration-300">
+                  <span class="font-bold font-[family-name:var(--font-display)]">{index + 1}</span>
+                </div>
+              </div>
+              <h3 class="text-xl font-bold text-off-white mb-2 group-hover:text-emerald transition-colors duration-300 font-[family-name:var(--font-display)]">
+                {solution.title}
+              </h3>
+              <p class="text-emerald text-sm mb-4">Use case: {solution.useCase}</p>
+              <p class="text-gray-light leading-relaxed">{solution.description}</p>
             </div>
           ))}
         </div>
       </div>
     </section>
 
-    <!-- Methodology Section -->
-    <section class="py-20 bg-dark-lighter">
-      <div class="max-w-7xl mx-auto px-6">
+    <section class="py-24 bg-dark-lighter relative overflow-hidden">
+      <div class="absolute top-20 left-10 w-72 h-72 bg-emerald/5 rounded-full blur-3xl animate-float"></div>
+      <div class="absolute bottom-20 right-10 w-72 h-72 bg-cyan/5 rounded-full blur-3xl animate-float-delayed"></div>
+
+      <div class="max-w-7xl mx-auto px-6 relative z-10">
         <div class="text-center mb-16">
-          <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Our Approach</h2>
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald/10 border border-emerald/20 mb-6">
+            <span class="text-emerald text-sm font-medium">Our Process</span>
+          </div>
+          <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-off-white mb-4 font-[family-name:var(--font-display)]">
+            Our <span class="gradient-text">Approach</span>
+          </h2>
           <p class="text-gray-light text-lg max-w-2xl mx-auto">
             {service.methodology.intro}
           </p>
         </div>
+
         <div class="relative">
-          <div class="hidden lg:block absolute left-1/2 top-0 bottom-0 w-px bg-white/10"></div>
+          <div class="hidden lg:block absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-emerald/50 via-cyan/50 to-emerald/50"></div>
+
           <div class="space-y-8">
             {service.methodology.steps.map((step, index) => (
               <div class={`flex items-start gap-8 ${index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'}`}>
                 <div class={`flex-1 ${index % 2 === 0 ? 'lg:text-right' : 'lg:text-left'}`}>
-                  <div class="bg-dark p-6 rounded-2xl border border-white/10 inline-block max-w-md">
-                    <div class="flex items-center gap-3 mb-3">
-                      <span class="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center text-sm font-bold">
-                        {index + 1}
-                      </span>
-                      <h3 class="text-lg font-bold text-white">{step.title}</h3>
+                  <div class="gradient-border card-hover p-6 inline-block max-w-md">
+                    <div class={`flex items-center gap-3 mb-3 ${index % 2 === 0 ? 'lg:flex-row-reverse' : ''}`}>
+                      <div class={`w-10 h-10 rounded-xl bg-gradient-to-br ${categoryGradient} flex items-center justify-center`}>
+                        <span class="text-dark font-bold font-[family-name:var(--font-display)]">{index + 1}</span>
+                      </div>
+                      <h3 class="text-lg font-bold text-off-white font-[family-name:var(--font-display)]">{step.title}</h3>
                     </div>
                     <p class="text-gray-light text-sm mb-2">{step.description}</p>
                     {step.duration && (
-                      <span class="text-primary text-xs font-medium">→ {step.duration}</span>
+                      <span class="inline-flex items-center gap-1 text-emerald text-xs font-medium">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        {step.duration}
+                      </span>
                     )}
                   </div>
                 </div>
-                <div class="hidden lg:block w-4 h-4 bg-primary rounded-full mt-6 relative z-10"></div>
+                <div class="hidden lg:flex items-center justify-center">
+                  <div class={`w-4 h-4 rounded-full bg-gradient-to-br ${categoryGradient} relative z-10 animate-pulse-glow`}></div>
+                </div>
                 <div class="flex-1 hidden lg:block"></div>
               </div>
             ))}
@@ -124,21 +178,32 @@ const relatedServices = getRelatedServices(service.relatedServices)
       </div>
     </section>
 
-    <!-- Differentiators Section -->
-    <section class="py-20 bg-dark">
-      <div class="max-w-7xl mx-auto px-6">
+    <section class="py-24 bg-dark relative overflow-hidden">
+      <div class="absolute inset-0 mesh-gradient opacity-30"></div>
+
+      <div class="max-w-7xl mx-auto px-6 relative z-10">
         <div class="text-center mb-16">
-          <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Why Work With Us</h2>
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan/10 border border-cyan/20 mb-6">
+            <span class="text-cyan text-sm font-medium">Why Us</span>
+          </div>
+          <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-off-white mb-4 font-[family-name:var(--font-display)]">
+            Why <span class="gradient-text">Work With Us</span>
+          </h2>
         </div>
+
         <div class="grid md:grid-cols-3 gap-8">
-          {service.differentiators.map((diff) => (
-            <div class="text-center">
-              <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
-                <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                </svg>
+          {service.differentiators.map((diff, index) => (
+            <div class="group gradient-border card-hover p-8 text-center">
+              <div class={`w-16 h-16 rounded-2xl bg-gradient-to-br ${index === 0 ? 'from-emerald to-emerald-light' : index === 1 ? 'from-cyan to-cyan-light' : 'from-emerald to-cyan'} p-0.5 mx-auto mb-6`}>
+                <div class="w-full h-full rounded-2xl bg-dark-card flex items-center justify-center text-emerald group-hover:bg-transparent group-hover:text-dark transition-all duration-300">
+                  <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
               </div>
-              <h3 class="text-xl font-bold text-white mb-3">{diff.title}</h3>
+              <h3 class="text-xl font-bold text-off-white mb-3 group-hover:text-emerald transition-colors duration-300 font-[family-name:var(--font-display)]">
+                {diff.title}
+              </h3>
               <p class="text-gray-light">{diff.description}</p>
             </div>
           ))}
@@ -146,49 +211,63 @@ const relatedServices = getRelatedServices(service.relatedServices)
       </div>
     </section>
 
-    <!-- CTA Section -->
-    <section class="py-20 bg-dark-lighter">
-      <div class="max-w-7xl mx-auto px-6 text-center">
-        <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
-          {service.cta.headline}
+    <section class="py-24 relative overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-br from-emerald/20 via-dark to-cyan/20"></div>
+      <div class="absolute top-0 left-1/4 w-96 h-96 bg-emerald/20 rounded-full blur-3xl animate-blob"></div>
+      <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-cyan/20 rounded-full blur-3xl animate-blob-delayed"></div>
+
+      <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+        <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-8 font-[family-name:var(--font-display)]">
+          <span class="gradient-text">{service.cta.headline}</span>
         </h2>
         {service.cta.description && (
-          <p class="text-gray-light text-lg mb-8 max-w-2xl mx-auto">
+          <p class="text-gray-light text-lg mb-10 max-w-2xl mx-auto">
             {service.cta.description}
           </p>
         )}
         <a
           href="/contact"
-          class="inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-white px-8 py-4 rounded-full text-lg font-semibold transition-colors"
+          class="group inline-flex items-center gap-3 bg-gradient-to-r from-emerald to-cyan text-dark px-10 py-5 rounded-2xl text-lg font-semibold transition-all duration-300 hover:shadow-2xl hover:shadow-emerald/30 hover:scale-105 active:scale-95"
         >
           Get Started
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
           </svg>
         </a>
       </div>
     </section>
 
-    <!-- Related Services Section -->
     {relatedServices.length > 0 && (
-      <section class="py-20 bg-dark">
-        <div class="max-w-7xl mx-auto px-6">
-          <h2 class="text-2xl font-bold text-white mb-8">Related Services</h2>
+      <section class="py-24 bg-dark-lighter relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+          <div class="flex items-center gap-4 mb-10">
+            <h2 class="text-2xl md:text-3xl font-bold text-off-white font-[family-name:var(--font-display)]">
+              Related Services
+            </h2>
+            <div class="flex-1 h-px bg-gradient-to-r from-white/10 to-transparent"></div>
+          </div>
+
           <div class="grid md:grid-cols-3 gap-6">
             {relatedServices.map((related) => (
               <a
                 href={`/services/${related.slug}`}
-                class="group p-6 bg-dark-lighter rounded-2xl border border-white/10 hover:border-primary/50 transition-all"
+                class="group gradient-border card-hover p-6"
               >
-                <span class="text-primary text-xs font-medium uppercase tracking-wider">
-                  {related.category}
-                </span>
-                <h3 class="text-xl font-bold text-white mt-2 mb-3 group-hover:text-primary transition-colors">
+                <div class={`inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald/10 border border-emerald/20 mb-4`}>
+                  <span class="text-emerald text-xs font-medium uppercase">{related.category}</span>
+                </div>
+                <h3 class="text-xl font-bold text-off-white mb-3 group-hover:text-emerald transition-colors duration-300 font-[family-name:var(--font-display)]">
                   {related.title}
                 </h3>
                 <p class="text-gray-light text-sm line-clamp-2">
                   {related.valueProp.headline}
                 </p>
+                <div class="flex items-center gap-2 text-emerald text-sm font-medium mt-4 opacity-0 group-hover:opacity-100 transition-all duration-300">
+                  <span>Learn more</span>
+                  <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </div>
               </a>
             ))}
           </div>
