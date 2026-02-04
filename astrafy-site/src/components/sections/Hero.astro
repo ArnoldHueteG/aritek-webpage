@@ -6,7 +6,6 @@ const features = [
     icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
       <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z" />
     </svg>`,
-    gradient: 'from-emerald to-emerald-light',
   },
   {
     title: 'AI Development & Integration',
@@ -14,7 +13,6 @@ const features = [
     icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
       <path stroke-linecap="round" stroke-linejoin="round" d="M14.25 9.75L16.5 12l-2.25 2.25m-4.5 0L7.5 12l2.25-2.25M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z" />
     </svg>`,
-    gradient: 'from-cyan to-cyan-light',
   },
   {
     title: 'AI-Powered Products',
@@ -22,33 +20,39 @@ const features = [
     icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
       <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
     </svg>`,
-    gradient: 'from-emerald via-cyan to-emerald-light',
   },
 ]
 ---
 
-<section class="min-h-screen flex items-center pt-32 pb-20 relative overflow-hidden mesh-gradient">
+<section class="min-h-screen flex items-center pt-32 pb-20 relative overflow-hidden bg-white">
   <div class="absolute inset-0 overflow-hidden pointer-events-none">
-    <div class="absolute top-1/4 -left-32 w-96 h-96 bg-emerald/20 rounded-full blur-3xl animate-blob"></div>
-    <div class="absolute top-1/3 -right-32 w-96 h-96 bg-cyan/20 rounded-full blur-3xl animate-blob-delayed"></div>
-    <div class="absolute bottom-1/4 left-1/3 w-64 h-64 bg-emerald/10 rounded-full blur-2xl animate-float-slow"></div>
-
-    <div class="absolute top-20 right-1/4 w-2 h-2 bg-emerald rounded-full animate-pulse-glow"></div>
-    <div class="absolute top-40 right-1/3 w-1.5 h-1.5 bg-cyan/60 rounded-full animate-float"></div>
-    <div class="absolute top-32 left-1/4 w-3 h-3 bg-emerald/50 rounded-full animate-float-delayed"></div>
-    <div class="absolute bottom-40 right-1/5 w-2 h-2 bg-cyan/40 rounded-full animate-pulse-glow"></div>
-    <div class="absolute top-1/2 left-20 w-1 h-1 bg-emerald rounded-full animate-bounce-subtle"></div>
-    <div class="absolute bottom-1/3 right-40 w-2 h-2 bg-cyan rounded-full animate-float-slow"></div>
-
-    <div class="absolute top-1/4 right-1/4 w-px h-32 bg-gradient-to-b from-transparent via-emerald/30 to-transparent animate-pulse-glow"></div>
-    <div class="absolute bottom-1/3 left-1/3 w-32 h-px bg-gradient-to-r from-transparent via-cyan/30 to-transparent animate-pulse-glow"></div>
-
-    <svg class="absolute top-20 left-10 w-16 h-16 text-emerald/10 animate-spin-slow" viewBox="0 0 100 100">
-      <circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="10 5" />
+    <svg class="absolute top-0 right-0 w-[60%] h-full" viewBox="0 0 800 900" preserveAspectRatio="none" fill="none">
+      <path d="M300 0 C 200 200, 100 400, 200 600 C 300 800, 500 900, 800 900 L 800 0 Z" fill="url(#curveGradient)" />
+      <defs>
+        <linearGradient id="curveGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#10b981;stop-opacity:0.06" />
+          <stop offset="100%" style="stop-color:#059669;stop-opacity:0.12" />
+        </linearGradient>
+      </defs>
     </svg>
-    <svg class="absolute bottom-32 right-20 w-24 h-24 text-cyan/10 animate-spin-slow" style="animation-direction: reverse;" viewBox="0 0 100 100">
-      <rect x="20" y="20" width="60" height="60" fill="none" stroke="currentColor" stroke-width="2" rx="10" />
+
+    <svg class="absolute bottom-0 left-0 w-[50%] h-[40%]" viewBox="0 0 600 400" preserveAspectRatio="none" fill="none">
+      <path d="M0 400 L 0 250 C 150 200, 300 150, 450 200 C 550 240, 600 300, 600 350 L 600 400 Z" fill="url(#curveGradient2)" />
+      <defs>
+        <linearGradient id="curveGradient2" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#10b981;stop-opacity:0.08" />
+          <stop offset="100%" style="stop-color:#34d399;stop-opacity:0.03" />
+        </linearGradient>
+      </defs>
     </svg>
+
+    <div class="absolute top-[10%] right-[15%] w-2 h-2 bg-emerald/40 rounded-full"></div>
+    <div class="absolute top-[15%] right-[25%] w-1.5 h-1.5 bg-emerald/30 rounded-full"></div>
+    <div class="absolute top-[20%] right-[10%] w-1 h-1 bg-emerald/50 rounded-full"></div>
+    <div class="absolute top-[25%] right-[30%] w-2 h-2 bg-emerald/20 rounded-full"></div>
+    <div class="absolute top-[8%] right-[20%] w-1.5 h-1.5 bg-emerald/35 rounded-full"></div>
+    <div class="absolute bottom-[15%] left-[5%] w-1.5 h-1.5 bg-emerald/35 rounded-full"></div>
+    <div class="absolute bottom-[25%] left-[12%] w-2 h-2 bg-emerald/25 rounded-full"></div>
   </div>
 
   <div class="max-w-7xl mx-auto px-6 relative z-10">
@@ -58,23 +62,23 @@ const features = [
           <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald opacity-75"></span>
           <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald"></span>
         </span>
-        <span class="text-emerald text-sm font-medium">AI-Powered Solutions</span>
+        <span class="text-emerald-dark text-sm font-medium">AI-Powered Solutions</span>
       </div>
 
       <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold mb-8 animate-slide-up stagger-1 font-[family-name:var(--font-display)]" style="opacity: 0; animation-fill-mode: forwards;">
-        <span class="text-off-white">Boost and grow</span>
+        <span class="text-slate-800">Boost and grow</span>
         <br class="hidden md:block" />
-        <span class="gradient-text text-glow"> with AI.</span>
+        <span class="text-emerald"> with AI.</span>
       </h1>
 
-      <p class="text-gray-light text-lg md:text-xl max-w-2xl mx-auto mb-12 animate-slide-up stagger-2 leading-relaxed" style="opacity: 0; animation-fill-mode: forwards;">
+      <p class="text-gray-600 text-lg md:text-xl max-w-2xl mx-auto mb-12 animate-slide-up stagger-2 leading-relaxed" style="opacity: 0; animation-fill-mode: forwards;">
         Accelerate your business with intelligent solutions. We help you harness the power of AI to automate processes, unlock insights, and drive innovation.
       </p>
 
       <div class="flex flex-col sm:flex-row items-center justify-center gap-4 animate-slide-up stagger-3" style="opacity: 0; animation-fill-mode: forwards;">
         <a
           href="/contact"
-          class="group inline-flex items-center gap-3 bg-gradient-to-r from-emerald to-cyan text-dark px-8 py-4 rounded-2xl text-lg font-semibold transition-all duration-300 hover:shadow-2xl hover:shadow-emerald/30 hover:scale-105 active:scale-95"
+          class="group inline-flex items-center gap-3 bg-emerald text-white px-8 py-4 rounded-2xl text-lg font-semibold transition-all duration-300 hover:bg-emerald-dark hover:shadow-2xl hover:shadow-emerald/30 hover:scale-105 active:scale-95"
         >
           Get Started
           <svg class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -83,7 +87,7 @@ const features = [
         </a>
         <a
           href="/services"
-          class="group inline-flex items-center gap-3 px-8 py-4 rounded-2xl text-lg font-semibold text-off-white border border-white/20 hover:border-emerald/50 hover:bg-white/5 transition-all duration-300"
+          class="group inline-flex items-center gap-3 px-8 py-4 rounded-2xl text-lg font-semibold text-slate-700 border-2 border-slate-200 hover:border-emerald/50 hover:bg-emerald/5 transition-all duration-300"
         >
           Explore Services
           <svg class="w-5 h-5 transition-transform duration-300 group-hover:rotate-45" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -96,18 +100,16 @@ const features = [
     <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
       {features.map((feature, index) => (
         <div
-          class={`group gradient-border card-hover p-8 animate-slide-up stagger-${index + 4}`}
+          class={`group bg-white rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-xl hover:shadow-emerald/10 transition-all duration-300 hover:-translate-y-2 animate-slide-up stagger-${index + 4}`}
           style={`opacity: 0; animation-fill-mode: forwards;`}
         >
-          <div class={`w-16 h-16 rounded-2xl bg-gradient-to-br ${feature.gradient} p-0.5 mb-6`}>
-            <div class="w-full h-full rounded-2xl bg-dark-card flex items-center justify-center text-emerald group-hover:bg-transparent group-hover:text-dark transition-all duration-300">
-              <Fragment set:html={feature.icon} />
-            </div>
+          <div class="w-16 h-16 rounded-2xl bg-emerald/10 border border-emerald/20 flex items-center justify-center text-emerald mb-6 group-hover:bg-emerald group-hover:text-white transition-all duration-300">
+            <Fragment set:html={feature.icon} />
           </div>
-          <h3 class="text-xl font-semibold text-off-white mb-3 font-[family-name:var(--font-display)] group-hover:text-emerald transition-colors duration-300">
+          <h3 class="text-xl font-semibold text-slate-800 mb-3 font-[family-name:var(--font-display)] group-hover:text-emerald-dark transition-colors duration-300">
             {feature.title}
           </h3>
-          <p class="text-gray-light text-sm leading-relaxed">
+          <p class="text-gray-500 text-sm leading-relaxed">
             {feature.description}
           </p>
         </div>
@@ -115,7 +117,7 @@ const features = [
     </div>
 
     <div class="flex justify-center mt-16 animate-bounce-subtle">
-      <a href="#trusted" class="text-gray-light hover:text-emerald transition-colors duration-300">
+      <a href="#trusted" class="text-slate-400 hover:text-emerald transition-colors duration-300">
         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
         </svg>
